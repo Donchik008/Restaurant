@@ -1,0 +1,26 @@
+ALTER TABLE tables ADD CONSTRAINT fk_tables_branch FOREIGN KEY (branch_id) REFERENCES branches(branch_id);
+ALTER TABLE reservations ADD CONSTRAINT fk_res_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id);
+ALTER TABLE reservations ADD CONSTRAINT fk_res_table FOREIGN KEY (table_id) REFERENCES tables(table_id);
+ALTER TABLE menu_items ADD CONSTRAINT fk_menu_category FOREIGN KEY (category_id) REFERENCES categories(category_id);
+ALTER TABLE ingredients ADD CONSTRAINT fk_ing_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers(supplier_id);
+ALTER TABLE recipes ADD CONSTRAINT fk_rec_item FOREIGN KEY (item_id) REFERENCES menu_items(item_id);
+ALTER TABLE recipes ADD CONSTRAINT fk_rec_ing FOREIGN KEY (ingredient_id) REFERENCES ingredients(ingredient_id);
+ALTER TABLE inventory ADD CONSTRAINT fk_inv_branch FOREIGN KEY (branch_id) REFERENCES branches(branch_id);
+ALTER TABLE inventory ADD CONSTRAINT fk_inv_ing FOREIGN KEY (ingredient_id) REFERENCES ingredients(ingredient_id);
+ALTER TABLE stock_movements ADD CONSTRAINT fk_sm_branch FOREIGN KEY (branch_id) REFERENCES branches(branch_id);
+ALTER TABLE stock_movements ADD CONSTRAINT fk_sm_ing FOREIGN KEY (ingredient_id) REFERENCES ingredients(ingredient_id);
+ALTER TABLE employees ADD CONSTRAINT fk_emp_branch FOREIGN KEY (branch_id) REFERENCES branches(branch_id);
+ALTER TABLE orders ADD CONSTRAINT fk_ord_branch FOREIGN KEY (branch_id) REFERENCES branches(branch_id);
+ALTER TABLE orders ADD CONSTRAINT fk_ord_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id);
+ALTER TABLE orders ADD CONSTRAINT fk_ord_emp FOREIGN KEY (employee_id) REFERENCES employees(employee_id);
+ALTER TABLE orders ADD CONSTRAINT fk_ord_table FOREIGN KEY (table_id) REFERENCES tables(table_id);
+ALTER TABLE order_items ADD CONSTRAINT fk_oi_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE order_items ADD CONSTRAINT fk_oi_item FOREIGN KEY (item_id) REFERENCES menu_items(item_id);
+ALTER TABLE payments ADD CONSTRAINT fk_pay_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE deliveries ADD CONSTRAINT fk_del_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE deliveries ADD CONSTRAINT fk_del_courier FOREIGN KEY (courier_id) REFERENCES employees(employee_id);
+ALTER TABLE customer_feedback ADD CONSTRAINT fk_fb_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE customer_feedback ADD CONSTRAINT fk_fb_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id);
+
+ALTER TABLE menu_items ADD CONSTRAINT chk_price_positive CHECK (price > 0);
+ALTER TABLE customer_feedback ADD CONSTRAINT chk_rating_range CHECK (rating BETWEEN 1 AND 5);
